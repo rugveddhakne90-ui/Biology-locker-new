@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Locker</title>
+<style>
+body{font:18px sans-serif;max-width:640px;margin:auto;padding:20px}
+a{display:block;padding:14px;margin:10px 0;border:1px solid #888;border-radius:6px}
+</style>
+<h1>HTML Locker</h1>
+<p id="status">Loading files…</p>
+<div id="list"></div>
+<script>
+fetch('https://api.github.com/repos/rugveddhakne90-ui/Biology-locker-new/contents/')
+.then(r => { if (!r.ok) throw 0; return r.json(); })
+.then(all => {
+  const files = all.filter(f => /\.html?$/i.test(f.name) && f.name !== 'index.html');
+  files.forEach(f => {
+    const a = document.createElement('a');
+    a.href = encodeURIComponent(f.name);
+    a.textContent = f.name;
+    document.getElementById('list').append(a);
+  });
+  document.getElementById('status').textContent = files.length ? 'Tap a file to open it.' : 'No files yet.';
+})
+.catch(() => document.getElementById('status').textContent = 'Could not load files. Try again later.');
+</script>
